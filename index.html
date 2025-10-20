@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<!-- saved from url=(0147)https://gensparkpublicblob.blob.core.windows.net/user-upload-image/page/dc7a5443-7a47-4139-8125-9913245d65a7/us_presidents_assassination_table.html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歴代アメリカ大統領　暗殺・暗殺未遂事件一覧</title>
+    <link href="./tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./all.min.css">
+    <style>
+        body { 
+            font-family: "Yu Gothic Medium", "游ゴシック Medium", YuGothic, "游ゴシック体", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, "Droid Sans", sans-serif;
+        }
+        .assassination-row { background-color: #fee2e2; }
+        .attempt-row { background-color: #fef3c7; }
+        .normal-row { background-color: #ffffff; }
+        .details-cell { max-width: 300px; word-wrap: break-word; }
+        .sticky-header { position: sticky; top: 0; z-index: 10; }
+        .table-container { max-height: 70vh; overflow-y: auto; }
+        
+        @media (max-width: 768px) {
+            .details-cell { max-width: 200px; font-size: 0.875rem; }
+            th, td { padding: 0.5rem 0.25rem; font-size: 0.875rem; }
+        }
+    </style>
+<style>
+    .genspark-notice-dialog {
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 10001;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .genspark-notice-content {
+      background-color: white;
+      border-radius: 8px;
+      max-width: 600px;
+      width: 90%;
+      box-sizing: border-box;
+      padding: 10px 30px 30px 30px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      font-size: 16px;
+    }
+
+    .genspark-notice-title {
+      color: #000;
+      font-family: Arial;
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 150%; 
+    }
+
+    .genspark-notice-list {
+      margin: 24px 0;
+      
+      color: #606366;
+      font-family: Arial;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 150%;
+      padding-left: 12px;
+    }
+
+    .genspark-notice-list li {
+      margin-bottom: 12px;
+      list-style-type: disc;
+    }
+
+    .genspark-notice-list li a {
+      color: #606366;
+      text-decoration: underline;
+    }
+
+    .genspark-notice-checkbox {
+      display: flex;
+      align-items: center;
+      margin-top: 20px;
+      gap: 10px;
+
+      color: #232425;
+
+      font-family: Arial;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
+
+    .genspark-notice-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+      
+    .genspark-notice-ok {
+      color: #232425;
+
+      text-align: center;
+      font-family: Arial;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 150%; 
+
+      cursor: pointer;
+      display: flex;
+      height: 40px;
+      padding: 6px 14px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      align-self: stretch;
+      border-radius: 8px;
+      border: 1px solid #000;
+      box-sizing: border-box;
+      width: 100%;
+    }
+  </style></head>
+<body class="bg-gray-50 p-4">
+    <div class="max-w-7xl mx-auto">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h1 class="text-3xl font-bold text-center mb-2 text-gray-800">
+                <i class="fas fa-flag-usa mr-3"></i>歴代アメリカ大統領　暗殺・暗殺未遂事件一覧
+            </h1>
+            <p class="text-center text-gray-600 mb-6">初代ワシントン（1789年）〜 47代トランプ2期目（2025年）</p>
+            
+            <!-- 統計サマリー -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-red-100 p-4 rounded-lg text-center">
+                    <div class="text-2xl font-bold text-red-600">4名</div>
+                    <div class="text-red-700">暗殺された大統領</div>
+                </div>
+                <div class="bg-yellow-100 p-4 rounded-lg text-center">
+                    <div class="text-2xl font-bold text-yellow-600">15名</div>
+                    <div class="text-yellow-700">暗殺未遂があった大統領</div>
+                </div>
+                <div class="bg-blue-100 p-4 rounded-lg text-center">
+                    <div class="text-2xl font-bold text-blue-600">47名</div>
+                    <div class="text-blue-700">歴代大統領総数</div>
+                </div>
+            </div>
+
+            <!-- フィルター -->
+            <div class="mb-4 flex flex-wrap gap-2">
+                <button onclick="filterTable(&#39;all&#39;)" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 active-filter bg-blue-700">
+                    <i class="fas fa-list mr-2"></i>全て表示
+                </button>
+                <button onclick="filterTable(&#39;assassination&#39;)" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">
+                    <i class="fas fa-skull-crossbones mr-2"></i>暗殺のみ
+                </button>
+                <button onclick="filterTable(&#39;attempt&#39;)" class="px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>暗殺未遂のみ
+                </button>
+                <button onclick="filterTable(&#39;none&#39;)" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">
+                    <i class="fas fa-shield-alt mr-2"></i>事件なし
+                </button>
+            </div>
+
+            <!-- テーブル -->
+            <div class="table-container border rounded-lg">
+                <table class="w-full text-sm" id="presidentsTable">
+                    <thead class="sticky-header bg-gray-800 text-white">
+                        <tr>
+                            <th class="p-3 text-left">代</th>
+                            <th class="p-3 text-left">名前</th>
+                            <th class="p-3 text-left">就任年</th>
+                            <th class="p-3 text-left">所属政党</th>
+                            <th class="p-3 text-center">暗殺</th>
+                            <th class="p-3 text-center">暗殺未遂</th>
+                            <th class="p-3 text-left">詳細</th>
+                        </tr>
+                    </thead>
+                    <tbody id="presidentsTableBody">
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">1</td>
+                            <td class="p-3 font-semibold">ジョージ・ワシントン</td>
+                            <td class="p-3">1789年</td>
+                            <td class="p-3">無所属</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">2</td>
+                            <td class="p-3 font-semibold">ジョン・アダムス</td>
+                            <td class="p-3">1797年</td>
+                            <td class="p-3">連邦党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">3</td>
+                            <td class="p-3 font-semibold">トーマス・ジェファーソン</td>
+                            <td class="p-3">1801年</td>
+                            <td class="p-3">民主共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">4</td>
+                            <td class="p-3 font-semibold">ジェームズ・マディソン</td>
+                            <td class="p-3">1809年</td>
+                            <td class="p-3">民主共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">5</td>
+                            <td class="p-3 font-semibold">ジェームズ・モンロー</td>
+                            <td class="p-3">1817年</td>
+                            <td class="p-3">民主共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">6</td>
+                            <td class="p-3 font-semibold">ジョン・クインシー・アダムス</td>
+                            <td class="p-3">1825年</td>
+                            <td class="p-3">民主共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">7</td>
+                            <td class="p-3 font-semibold">アンドリュー・ジャクソン</td>
+                            <td class="p-3">1829年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">1835年1月30日、米国議会議事堂外でリチャード・ローレンスが2丁の拳銃で襲撃を図ったが両方とも不発。ジャクソンが杖で反撃。ローレンスは精神異常により無罪となり1861年まで精神病院に収容された。</td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">8</td>
+                            <td class="p-3 font-semibold">マーティン・ヴァン・ビューレン</td>
+                            <td class="p-3">1837年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">9</td>
+                            <td class="p-3 font-semibold">ウィリアム・ハリソン</td>
+                            <td class="p-3">1841年</td>
+                            <td class="p-3">ホイッグ党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">10</td>
+                            <td class="p-3 font-semibold">ジョン・タイラー</td>
+                            <td class="p-3">1841年</td>
+                            <td class="p-3">ホイッグ党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">11</td>
+                            <td class="p-3 font-semibold">ジェームズ・ポーク</td>
+                            <td class="p-3">1845年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">12</td>
+                            <td class="p-3 font-semibold">ザカリー・テイラー</td>
+                            <td class="p-3">1849年</td>
+                            <td class="p-3">ホイッグ党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">13</td>
+                            <td class="p-3 font-semibold">ミラード・フィルモア</td>
+                            <td class="p-3">1850年</td>
+                            <td class="p-3">ホイッグ党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">14</td>
+                            <td class="p-3 font-semibold">フランクリン・ピアース</td>
+                            <td class="p-3">1853年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">15</td>
+                            <td class="p-3 font-semibold">ジェームズ・ブキャナン</td>
+                            <td class="p-3">1857年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="assassination-row border-b hover:bg-gray-50" data-assassination="○" data-attempt="－">
+                            <td class="p-3 font-bold">16</td>
+                            <td class="p-3 font-semibold">エイブラハム・リンカーン</td>
+                            <td class="p-3">1861年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center text-red-600 font-bold">○</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell">1865年4月14日夜（正確な時刻は記録なし）、ワシントンD.C.のフォード劇場でジョン・ウィルクス・ブースが.44口径デリンジャー拳銃で後頭部を狙撃。翌15日午前7時22分死亡。ブースは4日後に射殺され、共謀者4名が絞首刑、4名が終身刑となった。</td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">17</td>
+                            <td class="p-3 font-semibold">アンドリュー・ジョンソン</td>
+                            <td class="p-3">1865年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">18</td>
+                            <td class="p-3 font-semibold">ユリシーズ・グラント</td>
+                            <td class="p-3">1869年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">19</td>
+                            <td class="p-3 font-semibold">ラザフォード・ヘイズ</td>
+                            <td class="p-3">1877年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="assassination-row border-b hover:bg-gray-50" data-assassination="○" data-attempt="－">
+                            <td class="p-3 font-bold">20</td>
+                            <td class="p-3 font-semibold">ジェームズ・ガーフィールド</td>
+                            <td class="p-3">1881年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center text-red-600 font-bold">○</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell">1881年7月2日午前9時30分、ワシントンD.C.のボルティモア・ポトマック駅でチャールズ・ギトーが.442口径ウェブリー・リボルバーで2発発砲。肩部と背部に被弾し、79日間苦しんだ末、9月19日午後10時35分に感染症で死亡。ギトーは1882年6月30日に絞首刑。</td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">21</td>
+                            <td class="p-3 font-semibold">チェスター・アーサー</td>
+                            <td class="p-3">1881年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">22</td>
+                            <td class="p-3 font-semibold">グロバー・クリーブランド</td>
+                            <td class="p-3">1885年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">23</td>
+                            <td class="p-3 font-semibold">ベンジャミン・ハリソン</td>
+                            <td class="p-3">1889年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">24</td>
+                            <td class="p-3 font-semibold">グロバー・クリーブランド</td>
+                            <td class="p-3">1893年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="assassination-row border-b hover:bg-gray-50" data-assassination="○" data-attempt="－">
+                            <td class="p-3 font-bold">25</td>
+                            <td class="p-3 font-semibold">ウィリアム・マッキンリー</td>
+                            <td class="p-3">1897年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center text-red-600 font-bold">○</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell">1901年9月6日16時7分、ニューヨーク州バッファローのパン・アメリカン博覧会テンプル・オブ・ミュージックで、レオン・チョルゴッシュが.32口径アイバー・ジョンソン・リボルバーをハンカチで隠し、至近距離から腹部に2発発砲。最初の弾は衣服で跳弾し、2発目が胃に命中。当初回復の兆しを見せたが壊疽により9月14日午前2時15分に死亡。チョルゴッシュは9月24日に有罪とされ、10月29日に電気椅子で処刑された。</td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">26</td>
+                            <td class="p-3 font-semibold">セオドア・ルーズベルト</td>
+                            <td class="p-3">1901年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">1912年10月14日、ウィスコンシン州ミルウォーキーで元大統領として選挙演説中に、ジョン・シュランクが.38口径コルト・ポリス・ポジティブ・スペシャルで胸部を1発狙撃しました。折りたたまれた50ページの演説原稿と金属製メガネケースが弾丸の速度を減じ、命を救いました。ルーズベルトは84分間演説を続けた後、治療を受け、弾丸は胸筋に残ったままで完全に回復。その後、シュランクは精神異常と判断され、1943年の死まで精神病院に収容されました。</td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">27</td>
+                            <td class="p-3 font-semibold">ウィリアム・タフト</td>
+                            <td class="p-3">1909年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">1909年10月16日、テキサス州エルパソ/メキシコのシウダー・フアレスで、ジュリアス・バーガーソンが大統領行進中にエルパソ商工会議所ビルでプロテクター・パーム拳銃を隠し持っているところを発見された。バーナムとレンジャー・ムーアがバーガーソンを射撃前に制圧・武装解除した。</td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">28</td>
+                            <td class="p-3 font-semibold">ウッドロー・ウィルソン</td>
+                            <td class="p-3">1913年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">29</td>
+                            <td class="p-3 font-semibold">ウォレン・ハーディング</td>
+                            <td class="p-3">1921年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">30</td>
+                            <td class="p-3 font-semibold">カルビン・クーリッジ</td>
+                            <td class="p-3">1923年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">31</td>
+                            <td class="p-3 font-semibold">ハーバート・フーヴァー</td>
+                            <td class="p-3">1929年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">32</td>
+                            <td class="p-3 font-semibold">フランクリン・ルーズベルト</td>
+                            <td class="p-3">1933年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">1933年2月15日、フロリダ州マイアミでジュゼッペ・ザンガラが大統領選出者に向けて5発発射したが、ルーズベルトを外してシカゴ市長アントン・チェルマクを致命傷で撃ち、他4名を負傷させた。ザンガラはチェルマク殺害の罪で有罪を認め、1933年3月20日に処刑された。</td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">33</td>
+                            <td class="p-3 font-semibold">ハリー・トルーマン</td>
+                            <td class="p-3">1945年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">1947年中頃にユダヤ人武装組織レヒによる手紙爆弾攻撃計画。1950年11月1日、ブレアハウスでプエルトリコ独立派のオスカル・コラソとグリセリオ・トレソーラが襲撃。警官レスリー・コフェルトが殉職、トレソーラも射殺された。</td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">34</td>
+                            <td class="p-3 font-semibold">ドワイト・アイゼンハワー</td>
+                            <td class="p-3">1953年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="assassination-row border-b hover:bg-gray-50" data-assassination="○" data-attempt="－">
+                            <td class="p-3 font-bold">35</td>
+                            <td class="p-3 font-semibold">ジョン・F・ケネディ</td>
+                            <td class="p-3">1961年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center text-red-600 font-bold">○</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell">1963年11月22日12時30分、テキサス州ダラスのディーリープラザで、リー・ハーヴェイ・オズワルドが教科書倉庫ビル6階から6.5mmマンリッヒャー・カルカノライフルで狙撃。背中と頭部に被弾し13時に死亡宣告。オズワルドは2日後にジャック・ルビーに射殺された。</td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">36</td>
+                            <td class="p-3 font-semibold">リンドン・ジョンソン</td>
+                            <td class="p-3">1963年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell"></td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">37</td>
+                            <td class="p-3 font-semibold">リチャード・ニクソン</td>
+                            <td class="p-3">1969年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">1972年4月13日、カナダ・オタワでアーサー・ブレマーが銃器を携行したが高速の車列のため機会を逸した。1974年2月22日、サミュエル・ビックがDC-9をハイジャックしてホワイトハウスに突入を図ったが失敗。</td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">38</td>
+                            <td class="p-3 font-semibold">ジェラルド・フォード</td>
+                            <td class="p-3">1974年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">1975年9月5日、サクラメントでリネット・「スクィーキー」・フロムが.45口径コルトM1911を抜いたが薬室に弾丸がなく発砲できず。同年9月22日、サンフランシスコでサラ・ジェーン・ムーアが40フィートからリボルバーを発砲したが外れた。</td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">39</td>
+                            <td class="p-3 font-semibold">ジミー・カーター</td>
+                            <td class="p-3">1977年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">1979年5月5日、カリフォルニア州ロサンゼルスでレイモンド・リー・ハーヴェイが.22口径拳銃を持参したが実行せず逮捕。</td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">40</td>
+                            <td class="p-3 font-semibold">ロナルド・レーガン</td>
+                            <td class="p-3">1981年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">1981年3月30日、ワシントンD.C.のヒルトンホテル外でジョン・ヒンクリー・ジュニアが.22口径リボルバーで6発発砲。1発が大統領専用車に跳弾し左脇腹に命中、肋骨を折り肺に穴を開けたが緊急手術で回復。ヒンクリーは精神異常により無罪となり精神病院に収容された。</td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">41</td>
+                            <td class="p-3 font-semibold">ジョージ・H・W・ブッシュ</td>
+                            <td class="p-3">1989年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">1993年4月13日、クウェート訪問時にイラク情報部による爆弾テロ計画が発覚。14名の容疑者が逮捕されたが、後にCIA分析では計画が捏造された可能性が示唆された。</td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">42</td>
+                            <td class="p-3 font-semibold">ビル・クリントン</td>
+                            <td class="p-3">1993年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">1994年10月29日、フランシスコ・マルティン・デュランがホワイトハウス北側芝生でSKS半自動小銃から29発発砲。1996年11月24日にはオサマ・ビン・ラディンによるAPEC会議での爆弾テロ計画も発覚した。</td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">43</td>
+                            <td class="p-3 font-semibold">ジョージ・W・ブッシュ</td>
+                            <td class="p-3">2001年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">2005年5月10日、ジョージア・トビリシでウラジミール・アルチュニアンがRGD-5手榴弾を演台に投げたが不発。2022年5月24日にはISISと連携したシハブ・アハメド・シハブによる暗殺計画も発覚。</td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">44</td>
+                            <td class="p-3 font-semibold">バラク・オバマ</td>
+                            <td class="p-3">2009年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">2011年11月、オスカル・ラミロ・オルテガ=ヘルナンデスがホワイトハウスに半自動小銃で複数発射撃。2013年4月にはジェームズ・エベレット・デュチュケがリシン入り手紙を送付。その他多数の暗殺計画が発覚した。</td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">45</td>
+                            <td class="p-3 font-semibold">ドナルド・トランプ</td>
+                            <td class="p-3">2017年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">2024年7月13日、ペンシルベニア州バトラーの選挙集会で、トーマス・マシュー・クルックスがAR-15型ライフルで約400フィート離れた屋上から8発射撃。結果、トランプは右耳に負傷し、集会参加者1名死亡、2名負傷。さらに、2024年9月15日にはフロリダ州ウェストパームビーチのゴルフコースで、ライアン・ウェスリー・ラウスがSKS型ライフルで狙撃を企図した事件が報告されており、その他2016年以降、複数の暗殺計画が発覚している。</td>
+                        </tr>
+                        <tr class="attempt-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="○">
+                            <td class="p-3 font-bold">46</td>
+                            <td class="p-3 font-semibold">ジョー・バイデン</td>
+                            <td class="p-3">2021年</td>
+                            <td class="p-3">民主党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center text-yellow-600 font-bold">○</td>
+                            <td class="p-3 details-cell">2023年5月22日、ワシントンD.C.のラファイエット広場で、サイ・ヴァルシット・カンデュラがレンタルトラックをホワイトハウスのバリアに突入。彼はナチスの旗を所持し、「大統領を殺し権力を掌握する」意図を表明した。さらに、2023年8月9日には、ユタ州訪問中にクレイグ・デルーー・ロバートソンがSNS上で暗殺を脅迫し、FBI急襲時に射殺される事件が発生している。</td>
+                        </tr>
+                        <tr class="normal-row border-b hover:bg-gray-50" data-assassination="－" data-attempt="－">
+                            <td class="p-3 font-bold">47</td>
+                            <td class="p-3 font-semibold">ドナルド・トランプ（2期目）</td>
+                            <td class="p-3">2025年</td>
+                            <td class="p-3">共和党</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 text-center">－</td>
+                            <td class="p-3 details-cell">2025年1月20日就任。前回の大統領時代（45代）に複数の暗殺未遂事件が発生。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-6 text-sm text-gray-600">
+                <p><strong>注記:</strong></p>
+                <ul class="list-disc list-inside space-y-1">
+                    <li>暗殺された大統領: <span class="bg-red-100 px-2 py-1 rounded">赤背景</span>で表示</li>
+                    <li>暗殺未遂があった大統領: <span class="bg-yellow-100 px-2 py-1 rounded">黄背景</span>で表示</li>
+                    <li>○マークは該当事件あり、－マークは該当事件なしを示します</li>
+                    <li>データは信頼できる歴史資料に基づいて作成されています</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterTable(type) {
+            const tbody = document.getElementById('presidentsTableBody');
+            const rows = tbody.getElementsByTagName('tr');
+            const buttons = document.querySelectorAll('button[onclick^="filterTable"]');
+            
+            // Remove active class from all buttons
+            buttons.forEach(btn => btn.classList.remove('active-filter', 'bg-blue-700'));
+            
+            // Add active class to clicked button
+            event.target.classList.add('active-filter', 'bg-blue-700');
+            
+            for (let row of rows) {
+                const assassination = row.getAttribute('data-assassination');
+                const attempt = row.getAttribute('data-attempt');
+                
+                switch(type) {
+                    case 'all':
+                        row.style.display = '';
+                        break;
+                    case 'assassination':
+                        row.style.display = assassination === '○' ? '' : 'none';
+                        break;
+                    case 'attempt':
+                        row.style.display = attempt === '○' ? '' : 'none';
+                        break;
+                    case 'none':
+                        row.style.display = (assassination === '－' && attempt === '－') ? '' : 'none';
+                        break;
+                }
+            }
+        }
+        
+        // Initialize with all filter active
+        document.addEventListener('DOMContentLoaded', function() {
+            const allButton = document.querySelector('button[onclick="filterTable(\'all\')"]');
+            allButton.classList.add('active-filter', 'bg-blue-700');
+        });
+    </script>
+
+
+    <script id="html_badge_script1">
+        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
+            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDjYeDmbXYLAqGP7oy%2BcjDLUIsEvm7msUHBrbxG92xO4u2WsBYbOZWvsbPEhja9AR1xm7GlBjNmtvVhXwfYFEzwowvOpovTTRbbjfqVsgD5n8W4hRLYQOT2smiR2DbkgG99%2Bjt3lzpMWiIM8yV4tUpH1v18LK3dcuCk8tMDGemVA8Z9MItJRQ4%2BqiRhoGNYwrCelZRWfhPSaofMQTKWXRVf5T%2BksP7C51ooBUu8BvoM0E%2FSMzgu7dSgFEGjg4Ik6tg6qYzgUQ7VQioAWYmdZkCqjhIeLUyh2eLVo5JpGqNUjNdqKTf7fKpLdYjrbIsf%2FucfhLWw609pj8h4fefvPZTvjm60%2Bk137iQlB%2Buif3wZvcgfB3qqNhQnGBeDgnv5JciNuF%2BlDuwlv1jymGLqy%2BrmthIbBozJ9acA%2BXflv1gEFGP4QLDyG8M5mzVmjtIuuOrtsJ2RwbzopT8vlycwQn%2F5%2BfdERUa2BHXKOR8eGwdjUTwUtD4oWYgMPtFYbhxG8maalmwlItypUZB94uDrC2aQs%3D";
+        window.__genspark_locale = "ja-JP";
+        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDjYeDmbXYLAqGP7oy+cjDLUIsEvm7msUHBrbxG92xO4u2WsBYbOZWvsbPEhja9AR1xm7GlBjNmtvVhXwfYFEzwowvOpovTTRbbjfqVsgD5n8W4hRLYQOT2smiR2DbkgG99+jt3lzpMWiIM8yV4tUpH1v18LK3dcuCk8tMDGemVA8Z9MItJRQ4+qiRhoGNYwrCelZRWfhPSaofMQTKWXRVf5T+ksP7C51ooBUu8BvoM0E/SMzgu7dSgFEGjg4Ik6tg6qYzgUQ7VQioAWYmdZkCqjhIeLUyh2eLVo5JpGqNUjNdqKTf7fKpLdYjrbIsf/ucfhLWw609pj8h4fefvPZTvjm60+k137iQlB+uif3wZvcgfB3qqNhQnGBeDgnv5JciNuF+lDuwlv1jymGLqy+rmthIbBozJ9acA+Xflv1gEFGP4QLDyG8M5mzVmjtIuuOrtsJ2RwbzopT8vlycwQn/5+fdERUa2BHXKOR8eGwdjUTwUtD4oWYgMPtFYbhxG8maalmwlItypUZB94uDrC2aQs=";
+    </script>
+    
+    <script id="html_notice_dialog_script" src="./notice_dialog.js"></script>
+    </body></html>
